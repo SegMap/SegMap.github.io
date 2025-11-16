@@ -1,0 +1,214 @@
+/* ==========================
+   Estilos para el foro (extraído de style.css)
+   Clases principales: .forum, .thread, .post, .reply
+   ========================== */
+
+.forum {
+    background: #bcd1ec;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+    margin-bottom: 2rem;
+}
+
+.forum .forum-header {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    margin-bottom: 1rem;
+
+    /* Ajustes para que el search box ocupe el espacio disponible
+       y muestre una lupa dentro del input */
+    .forum-header {
+        gap: 1rem;
+
+    }
+
+    .forum-header h2 { flex: 0 0 auto; }
+
+    .forum-controls {
+        flex: 1 1 auto;
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    #searchInput {
+        width: 700px;
+        max-width: 520px; /* opcional: limitar ancho máximo */
+        padding: 0.6rem 0.75rem 0.6rem 2.5rem; /* espacio izquierdo para la lupa */
+        border-radius: 8px;
+        border: 1px solid #375ca8;
+        background: #fbfdff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='7'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line></svg>") no-repeat 10px center;
+        background-size: 16px 16px;
+        box-sizing: border-box;
+    }
+
+    @media (max-width: 700px) {
+        /* En pantallas pequeñas, que ocupe todo el ancho y baje debajo del título */
+        .forum-header { flex-direction: column; align-items: stretch; gap: 0.6rem; }
+        .forum-controls { justify-content: stretch; }
+        #searchInput { max-width: 100%; }
+    }
+}
+
+/* Contenedores para separar la zona superior (header + filtros)
+   de la zona de contenido (nuevo tema + posts) */
+.forum-top {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.04);
+}
+.search-icon {
+    position: absolute;
+    left: 1rem;
+    top:50%;
+    transform: translateY(-50%);
+    color: #9ca3af;
+}
+.search-box input {
+    width:100%;
+    padding: 0,8rem 1rem 0,8rem 3rem;
+    border:2px solid #e5e7eb;
+    border-radius:10px;
+    font-size:1rem;
+    transition:border-color 0.3s;
+}
+
+.forum-body {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+}
+
+.forum .thread {
+    border-bottom: 1px solid #f1efef;
+    padding: 1rem 0;
+}
+
+.thread-title {
+    font-size: 1.1rem;
+    color: #333;
+    font-weight: 600;
+}
+
+.post {
+    display: flex;
+    gap: 1rem;
+    padding: 0.8rem 0;
+    align-items: flex-start;
+}
+
+.post .avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #e9eefc;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.post .content {
+    flex: 1;
+}
+
+.post .meta {
+    font-size: 0.85rem;
+    color: #eeeff1;
+    margin-bottom: 0.4rem;
+}
+
+.reply {
+    margin-left: 3rem;
+    border-left: 3px solid #6b7280;
+    padding-left: 1rem;
+}
+
+.forum .new-post {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.form.row {
+    display: flex;
+    gap: 0.6rem;
+}
+
+.form-group {
+    flex: 1;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border-radius: 8px;
+    border: 1px solid #e6e9ef;
+    background: #fbfdff;
+    font-size: 0.95rem;
+    color: #111827;
+}
+
+.forum input[type="text"],
+.forum textarea {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border-radius: 8px;
+    border: 1px solid #e6e9ef;
+    background: #fbfdff;
+    font-size: 0.95rem;
+    color: #111827;
+    resize: vertical;
+}
+
+.forum button {
+    padding: 0.55rem 0.9rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    align-self: flex-end;
+}
+.submit-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0.75rem 1rem;
+    width: 100%;
+}
+
+/* Responsive: apilar posts en pantallas pequeñas */
+@media (max-width: 600px) {
+    .post {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .reply {
+        margin-left: 0;
+        border-left: none;
+        padding-left: 0;
+    }
+}
+
+/* Footer violeta */
+footer.site-footer {
+    background-color: #776df8;
+    color: white;
+    padding: 20px 0;
+    margin-top: 40px;
+    justify-content: left;
+}

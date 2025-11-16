@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="icon" href="../assets/icon.ico" type="icon">
+
+    <title>Foro - SegMap</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../forum.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <h1>SegMap</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="incidentes.html">Incidentes</a></li>
+                <li><a href="../index.html#estadisticas">Estadísticas</a></li>
+                <li><a href="foro.html" class="active">Foro</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-content"> 
+        <section class="forum">
+            <div class="forum-top">
+                <div class="forum-header">
+                    <!--Busqueda y filtros-->
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Buscar temas, contenido o autores...">
+                    </div>
+                </div>
+
+                <div class="forum-filters" style="margin-bottom:1rem">
+                    <button class="category-btn active" data-category="all">Todas</button>
+                    <button class="category-btn" data-category="robo">🚩Robo</button>
+                    <button class="category-btn" data-category="inseguridad">🚩Inseguridad</button>
+                    <button class="category-btn" data-category="actividad_sospechosa">🚩Actividad Sospechosa</button>
+                    <button class="category-btn" data-category="otro">🏳️Otro</button>
+                </div>
+            </div>
+
+            <div class="forum-body">
+                <div class="new-post">
+                    <h2>✍️ Crear nuevo tema</h2>
+                    <input id="authorInput" type="text" placeholder="Tu nombre">
+                    <div class="form row">
+                        <div class="form-group">
+                             <input id="titleInput" type="text" placeholder="Título del tema">
+                        </div>
+                        <div class="form-group">
+                        <select id="categorySelect">
+                            <option value="robo">Robo</option>
+                            <option value="inseguridad">Inseguridad</option>
+                            <option value="actividad_sospechosa">Actividad Sospechosa</option>
+                            <option value="otro">Otro</option>
+                         </select>
+                        </div>
+                    </div>
+                    <textarea id="contentInput" rows="4" placeholder="¿Qué querés reportar o discutir?"></textarea>
+                    <button class="submit-btn" onclick="createPost()">📤 Publicar reporte</button>
+                </div>
+
+                <div id="postsContainer" style="margin-top:1rem">
+                    <!-- Posts renderizados por js -->
+                </div>
+            </div>
+
+    <script src="../js/forum.js"></script>
+</body>
+</main>
+<footer class="site-footer">
+        <div class="footer-inner">
+              2025 © SegMap - Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+</html>

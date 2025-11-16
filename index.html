@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>SegMap - Protección Vecinal en Tiempo Real</title>
+        
+        <!-- Favicon -->
+        <link rel="icon" href="assets/icon.ico" type="image/x-icon">
+        
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="flags.css">
+    </head>
+    <body>
+    <!-- Login / Register modal (aparece al ingresar) -->
+    <div class="login-overlay" id="loginOverlay"></div>
+    <div class="login-modal" id="loginModal">
+        <button class="login-close" id="loginClose" aria-label="Cerrar">×</button>
+
+        <div class="login-tabs">
+            <button class="tab active" id="tabLogin">Iniciar Sesión</button>
+            <button class="tab" id="tabRegister">Registrarse</button>
+        </div>
+
+        <div class="login-forms">
+            <form id="loginForm" class="login-form" action="secciones/" method="POST">
+                <label for="loginUser">Usuario</label>
+                <input id="loginUser" name="user" type="text" class="inputFormulario" autocomplete="username" required>
+
+                <label for="loginPass">Contraseña</label>
+                <input id="loginPass" name="password" type="password" class="inputFormulario" autocomplete="current-password" required>
+
+                <div class="login-actions">
+                    <button type="submit" class="btn-primary">Entrar</button>
+                    <button type="button" class="btn-secondary" id="loginCancel">Cancelar</button>
+                </div>
+            </form>
+
+            <form id="registerForm" class="register-form hidden" action="secciones/register" method="POST">
+                <label for="regUser">Usuario</label>
+                <input id="regUser" name="user" type="text" class="inputFormulario" required>
+
+                <label for="regEmail">Email</label>
+                <input id="regEmail" name="email" type="email" class="inputFormulario" required>
+
+                <label for="regPass">Contraseña</label>
+                <input id="regPass" name="password" type="password" class="inputFormulario" required>
+
+                <div class="login-actions">
+                    <button type="submit" class="btn-primary">Registrar</button>
+                    <button type="button" class="btn-secondary" id="registerCancel">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <header>
+        <nav>
+            <div class="logo">
+                <h1>SegMap</h1>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="secciones/incidentes.html">Incidentes</a></li>
+                <li><a href="index.html#estadisticas">Estadísticas</a></li>
+                <li><a href="secciones/foro.html">Foro</a></li>
+                <li><a href="secciones/contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Protección Vecinal en Tiempo Real</h1>
+        <p>Unidos por un vecindario más seguro</p>
+        
+        <div class="sos-container">
+            <button class="sos-button">SOS</button>
+        </div>
+    </section>
+
+    <main class="main-content">
+        <section class="section">
+            <h2>📍 Mapa Interactivo</h2>
+            <div id="map"></div>
+            <div class="flags-container">
+                <div class="flag-item flag-red" draggable="true" data-type="danger" data-color="#ff4757" style="opacity: 1;">
+                    <div class="flag">🚩</div>
+                    <div class="flag-label">Mayor Peligro</div>
+                </div>
+                <div class="flag-item flag-yellow" draggable="true" data-type="warning" data-color="#ffa502">
+                    <div class="flag">🚩</div>
+                    <div class="flag-label">Peligro Medio</div>
+                </div>
+                <div class="flag-item flag-green" draggable="true" data-type="safe" data-color="#26de81">
+                    <div class="flag">🏳️</div>
+                    <div class="flag-label">Zona Segura</div>
+                </div>
+            </div>
+            <div class="sos-mode-indicator" id="sosIndicator">⚠️ MODO SOS ACTIVADO - Click en el mapa para reportar emergencia
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>🚨 Últimos Incidentes</h2>
+            <div class="incidents-grid">
+                <!-- Los incidentes se cargarán dinámicamente aquí -->
+            </div>
+        </section>
+
+        <section id="estadisticas" class="section">
+            <h2>📊 Estadísticas</h2>
+            <div class="stats-grid">
+                <!-- Las estadísticas se cargarán dinámicamente aquí -->
+            </div>
+        </section>
+    </main>
+
+    <!--Modal de reporte-->
+    <div class="modal-overlay" id="modalOverlay"></div>
+    <div class="report-modal" id="reportModal">
+        <h3 id="modalTitle">⚠️ REPORTE DE EMERGENCIA SOS</h3>
+        <textarea id="reportText" placeholder="Describe lo que observaste en esta zona..."></textarea>
+        <div class="modal-buttons">
+            <button onclick="enviarReporte()" class="submit-report">Enviar Reporte</button>
+            <button onclick="cerrarModal()" class="cancel-report">Cancelar</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/flags.js"></script>
+    <script>
+        // Sistema de login/registro con localStorage
+        (function(){
+            const overlay = document.getElementById('loginOverlay');
+            const modal = document.getElementById('loginModal');
+            const closeBtn = document.getElementById('loginClose');
+            const loginCancel = document.getElementById('loginCancel');
+            const registerCancel = document.getElementById('registerCancel');
+
+            const tabLogin = document.getElementById('tabLogin');
+            const tabRegister = document.getElementById('tabRegister');
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+
+            // Verificar si el usuario ya está logueado
+            function isUserLoggedIn(){
+                return localStorage.getItem('segmap_user') !== null;
+            }
+
+            function hideLogin(){
+                if(overlay) overlay.style.display = 'none';
+                if(modal) modal.style.display = 'none';
+            }
+
+            function showLogin(){
+                if(overlay) overlay.style.display = '';
+                if(modal) modal.style.display = '';
+                // default to login
+                setTab('login');
+            }
+
+            function setTab(which){
+                if(which === 'login'){
+                    tabLogin.classList.add('active');
+                    tabRegister.classList.remove('active');
+                    loginForm.classList.remove('hidden');
+                    registerForm.classList.add('hidden');
+                } else {
+                    tabLogin.classList.remove('active');
+                    tabRegister.classList.add('active');
+                    loginForm.classList.add('hidden');
+                    registerForm.classList.remove('hidden');
+                }
+            }
+
+            // Manejar envío de login
+            if(loginForm){
+                loginForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const user = document.getElementById('loginUser').value.trim();
+                    const pass = document.getElementById('loginPass').value.trim();
+
+                    if(user && pass){
+                        // Guardar en localStorage
+                        localStorage.setItem('segmap_user', JSON.stringify({
+                            user: user,
+                            password: pass,
+                            loginTime: new Date().toISOString()
+                        }));
+                        alert('¡Bienvenido ' + user + '!');
+                        hideLogin();
+                        // Limpiar formulario
+                        loginForm.reset();
+                    } else {
+                        alert('Por favor completa usuario y contraseña');
+                    }
+                });
+            }
+
+            // Manejar envío de registro
+            if(registerForm){
+                registerForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const user = document.getElementById('regUser').value.trim();
+                    const email = document.getElementById('regEmail').value.trim();
+                    const pass = document.getElementById('regPass').value.trim();
+
+                    if(user && email && pass){
+                        // Guardar en localStorage
+                        localStorage.setItem('segmap_user', JSON.stringify({
+                            user: user,
+                            email: email,
+                            password: pass,
+                            registeredAt: new Date().toISOString()
+                        }));
+                        alert('¡Registro exitoso! Bienvenido ' + user);
+                        hideLogin();
+                        // Limpiar formulario
+                        registerForm.reset();
+                    } else {
+                        alert('Por favor completa todos los campos');
+                    }
+                });
+            }
+
+            // Eventos
+            if(closeBtn) closeBtn.addEventListener('click', hideLogin);
+            if(loginCancel) loginCancel.addEventListener('click', hideLogin);
+            if(registerCancel) registerCancel.addEventListener('click', hideLogin);
+            if(overlay) overlay.addEventListener('click', hideLogin);
+
+            if(tabLogin) tabLogin.addEventListener('click', () => setTab('login'));
+            if(tabRegister) tabRegister.addEventListener('click', () => setTab('register'));
+
+            // Al cargar: si no está logueado, mostrar modal. Si ya lo está, ocultarlo
+            if(isUserLoggedIn()){
+                hideLogin();
+            } else {
+                showLogin();
+            }
+        })();
+    </script>
+</body>
+        <!--Footer -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+              2025 © SegMap - Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+</html>

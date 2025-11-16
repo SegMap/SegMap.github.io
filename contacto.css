@@ -1,0 +1,112 @@
+main{
+    background-color: #776df8;
+    padding: 40px 20px;
+    min-height: 100vh;
+}
+.contact-section{
+    margin: 30px auto;
+    padding: 30px;
+    max-width: 500px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.contact-section h1{
+    text-align: center;
+    margin-bottom: 30px;
+    color: #333333;
+}
+
+.contact-section p{
+    text-align: center;
+    margin-bottom: 40px;
+    color: #555555;
+    font-size: 20px;
+    line-height: 1.5;
+}
+.formulario
+{
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin: 0 auto;
+}
+.formulario fieldset{
+    border: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.formulario fieldset label, .formulario label{
+    font-size: 16px;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 8px;
+    color: #333333;
+}
+
+.formulario .inputFormulario {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    font-size: 16px;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+/* Estilos para legend (usado en sección de mensaje) */
+legend {
+    font-size: 16px;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 8px;
+    color: #333333;
+}
+
+textarea{
+    height: 200px;
+    width: 100%;
+    resize: none;
+    padding: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    font-size: 16px;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.botones{
+   margin-top: 20px;
+   display: flex;
+   gap: 20px;
+    justify-content: space-between;
+}
+
+.botones input[type="submit"], .botones input[type="reset"] {
+    background-color: #776df8;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+/* Footer violeta */
+footer.site-footer {
+    background-color: #776df8;
+    color: white;
+    padding: 20px 0;
+    margin-top: 40px;
+    justify-content: left;
+}
+
+
+
+
+

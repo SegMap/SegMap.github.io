@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Incidentes - SegMap</title>
+    <!-- Favicon -->
+    <link rel="icon" href="../assets/icon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <h1>SegMap</h1>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="incidentes.html">Incidentes</a></li>
+                <li><a href="../index.html#estadisticas">Estadísticas</a></li>
+                <li><a href="foro.html">Foro</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <section class="section">
+            <h2>🚨 Historial de Incidentes</h2>
+            <div class="incidents-grid">
+                <!-- Los incidentes se cargarán dinámicamente aquí -->
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/app.js"></script>
+    <script>
+        // Cargar y mostrar incidentes en la página de incidentes
+        (function(){
+            const grid = document.querySelector('.incidents-grid');
+
+            function formatDate(date) {
+                return new Intl.DateTimeFormat('es-ES', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                }).format(date);
+            }
+
+            function deleteIncident(id) {
+                if (confirm('¿Estás seguro de que quieres eliminar este incidente?')) {
+                    let incidents = JSON.parse(localStorage.getItem('segmap_incidents') || '[]');
+                    incidents = incidents.filter(inc => inc.id !== id);
+                    localStorage.setItem('segmap_incidents', JSON.stringify(incidents));
+                    renderIncidents();
+                }
+            }
+
+            function renderIncidents() {
+                // Obtener incidentes del localStorage (guardados por app.js)
+                const incidents = JSON.parse(localStorage.getItem('segmap_incidents') || '[]');
+
+                if (incidents.length === 0) {
+                    grid.innerHTML = '<p style="text-align:center; color:#999; padding:2rem;">No hay incidentes reportados aún.</p>';
+                    return;
+                }
+
+                grid.innerHTML = incidents.map((incident, idx) => `
+                    <div class="incident-card">
+                        <div class="incident-header">
+                            <span class="incident-type">${incident.type}</span>
+                            <span class="incident-time">${formatDate(new Date(incident.timestamp))}</span>
+                        </div>
+                        <p>${incident.description}</p>
+                        <div class="incident-location">
+                            📍 Lat: ${incident.lat.toFixed(4)}, Lng: ${incident.lng.toFixed(4)}
+                        </div>
+                        <button class="btn-delete-incident" onclick="deleteIncidentAction('${incident.id}')">🗑️ Eliminar</button>
+                    </div>
+                `).join('');
+            }
+
+            // Exponer función global para eliminar
+            window.deleteIncidentAction = deleteIncident;
+
+            // Renderizar incidentes al cargar la página
+            renderIncidents();
+
+            // Opcionalmente, actualizar cada 5 segundos por si se agregaron nuevos desde otra pestaña
+            setInterval(renderIncidents, 5000);
+        })();
+    </script>
+</html>

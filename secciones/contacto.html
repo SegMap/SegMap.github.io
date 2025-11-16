@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../assets/icon.ico" type="icon">
+
+ <!--Título de la pestaña-->
+    <title>Contacto - SegMap</title>
+
+<!--Importación del tipo de letra-->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!--Importación de estilo CSS-->
+    <link rel="stylesheet" href="../style.css"/>
+    <link rel="stylesheet" href="../contacto.css"/>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <h1>SegMap</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="incidentes.html">Incidentes</a></li>
+                <li><a href="../index.html#estadisticas">Estadísticas</a></li>
+                <li><a href="foro.html">Foro</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <section class="contact-section">
+            <h1>Contacto</h1>
+            <p>¿Tenés alguna pregunta, sugerencia o necesitas ayuda? ¡Estamos aquí para ayudarte!</p>
+            <!--Metodo POST-->
+            <form action="https://magley008.app.n8n.cloud/webhook/formulario-trello" method="POST" enctype="application/x-www-form-urlencoded" class="formulario">
+               <fieldset>
+                <legend>Información personal</legend>
+
+                <div>
+                   <label for="name">Nombre:</label>
+                    <input type="text" name="nombre" placeholder="Escribir su nombre" class="inputFormulario"/>
+                </div>
+
+                <div>
+                    <label for="apellido">Apellido:</label>
+                    <input type="text" name="apellido" placeholder="Escribir su apellido" class="inputFormulario"/> 
+                </div>
+
+                <div>
+                    <label for="email">Email:</label>
+                    <input type="email" name="email" placeholder="Escribir su email" class="inputFormulario"/>
+                </div>
+
+                <div>
+                    <label for="password">Contraseña</label>
+                    <input type="password" name="password" placeholder="Escribir su contraseña" class="inputFormulario"/>
+                </div>
+                </fieldset>
+
+                <fieldset>
+                <div class:mensaje>
+                    <legend>Mensaje a enviar</legend>
+                <textarea placeholder="Escribir su mensaje" name="mensaje"></textarea>
+                </div>
+                </fieldset>
+
+                <!--Botones del formulario-->
+                <div class="botones">
+                    <input type="submit" value="Enviar" class="botonEnviar"/>
+                    <input type="reset" value="Borrar" class="botonBorrar"/>
+                </div>
+            </form>
+        </section>
+    </main> 
+</body>
+<footer>
+    <p> 2025 © SegMap. Todos los derechos reservados.</p>
+</html>
